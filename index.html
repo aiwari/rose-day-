@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Selvi 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle, #160016, #000);
+    color: white;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active { display: flex; }
+
+img { max-width: 70%; }
+
+/* Buttons */
+button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+    color: white;
+    cursor: pointer;
+}
+
+/* Cat */
+#cat {
+    width: 140px;
+    margin-bottom: 15px;
+}
+
+/* Blush + Cry */
+.blush {
+    filter: drop-shadow(0 0 12px pink);
+}
+
+.tears::after {
+    content: "💧💧";
+    display: block;
+    animation: cry 1s infinite;
+}
+
+@keyframes cry {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Typing */
+#typedText {
+    font-size: 22px;
+    max-width: 85%;
+    margin-top: 20px;
+}
+
+/* Name */
+#name {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    color: #ff85a1;
+}
+
+/* Zoom */
+#me {
+    width: 200px;
+    animation: zoom 6s forwards;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.5); }
+}
+
+/* Anime Roses */
+.rose {
+    position: fixed;
+    top: -60px;
+    width: 35px;
+    opacity: 0.85;
+    animation: animeFall linear infinite;
+}
+
+@keyframes animeFall {
+    to {
+        transform: translateY(110vh) rotate(540deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+    <img src="cat_happy.jpg" id="cat">
+    <h1>Tap here for surprise 💕</h1>
+    <img src="cute.JPEG">
+    <button onclick="screen2()">Tap</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+    <img src="cat_shock.jpg" id="cat">
+    <img src="middle.png" class="blush tears">
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+    <img src="cat_shock.jpg" id="cat">
+    <img src="middle.JPEG" class="blush tears">
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+    <img src="cat_love.jpg" id="cat">
+    <div id="name"></div>
+    <img src="me_with_rose.PNG" id="me">
+    <div id="typedText"></div>
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function screen2(){
+    show("screen2");
+    setTimeout(()=>{
+        document.getElementById("screen2").innerHTML +=
+        `<button onclick="screen3()">Tap for real surprise</button>`;
+    },2000);
+}
+
+function screen3(){
+    show("screen3");
+    setTimeout(()=>{
+        document.getElementById("screen3").innerHTML +=
+        `<button onclick="finalScreen()">Tap here for real surprise</button>`;
+    },2000);
+}
+
+function finalScreen(){
+    show("final");
+    startRoses();
+    typeName("SELVI");
+    setTimeout(()=>{
+        typeText(
+          "Happy Rose Day 🌹\n\nI can’t give them in real but these are filled with all of the emotions that I care to share"
+        );
+    },2000);
+}
+
+function typeName(text){
+    let i=0;
+    let el=document.getElementById("name");
+    el.innerHTML="";
+    let int=setInterval(()=>{
+        el.innerHTML+=text[i];
+        i++;
+        if(i>=text.length) clearInterval(int);
+    },200);
+}
+
+function typeText(text){
+    let i=0;
+    let el=document.getElementById("typedText");
+    el.innerHTML="";
+    let int=setInterval(()=>{
+        el.innerHTML+= text[i]==="\n"?"<br>":text[i];
+        i++;
+        if(i>=text.length) clearInterval(int);
+    },60);
+}
+
+function startRoses(){
+    for(let i=0;i<45;i++){
+        let r=document.createElement("img");
+        r.src="rose.PNG";
+        r.className="rose";
+        r.style.left=Math.random()*100+"vw";
+        r.style.animationDuration=(4+Math.random()*6)+"s";
+        document.body.appendChild(r);
+    }
+}
+</script>
+
+</body>
+</html>
